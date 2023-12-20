@@ -6,59 +6,59 @@ Comment lines start with hash or are enclosed by /* */.
 
 # Directives
 
-* scene <name> - starts a new scene (and ends previous one)
+* scene &lt;name&gt; - starts a new scene (and ends previous one)
 * end scene - ends current scene
 * finish - stop processing commands (everything else ignored)
 * end file - same as above
-* include <file> - read file as if inserted at this point
-* display height/width <value> - sets window dimensions
+* include &lt;file&gt; - read file as if inserted at this point
+* display height/width &lt;value&gt; - sets window dimensions
 * display fullscreen - full screen window
 * display rotate left/right - for displays placed on end
 
 # Triggers
 
 * begin - runs on scene load (or file load if at top level)
-* after <duration> - runs after duration has elapsed from scene start
-* on key <key> -runs when key is pressed
+* after &lt;duration&gt; - runs after duration has elapsed from scene start
+* on key &lt;key&gt; -runs when key is pressed
 * on click - runs when any mouse key is pressed
-* at time <timecode> - runs when time of day matches the timecode
-* each time <timecode> - runs when time of day matches timecode (including wild cards)
-* every <duration> - runs after duration has elapsed from scene start and repeats
+* at time &lt;timecode&gt; - runs when time of day matches the timecode
+* each time &lt;timecode&gt; - runs when time of day matches timecode (including wild cards)
+* every &lt;duration&gt; - runs after duration has elapsed from scene start and repeats
 * when (expression) - Evaluated once per second, runs if the Python expression is truthy
 
 # Commands
 
 In most cases unnecessary words can be omitted, the minimum phrasing is shown in bold
 
-* **echo** <args...> - echo arguments to the console
-* **from** <folder> - take all resources from the named folder
-* **load** <file> as <r-tag> [split <cols> by <rows>] - load resource of any type
-* **unload** <r-tag...> - remove resources from memory
-* **play** <r-tag> - play a sound resource
-* set **volume** of <r-tag> to <value> - set volume of sound resource (0-100)
-* **place** <r-tag> [as <s-tag>] **at** <x>,<y> depth <z> [size <w>,<h>] - place an image on to the screen
-* **remove** <s-tag...> - remove images from the screen
-* **move** <s-tag> to <x>,<y> [in <duration> - Move image to a new location on screen
-* **resize** <s-tag> **to** <w>,<h> [in <duration>] - change size of image on screen to given dimensions
-* **scale** <s-tag> **by** <x%>,<y%> [in <duration>] - change size of image on screen by given proportions
-* **rotate** <s-tag> **to** <value> - turn image on screen to the given angle (degrees clockwise, 0 at top)
-* **rotate** <s-tag> **by** <value> - turn image on screen by given angle (degrees clockwise)
-* **raise/lower** <s-tag> **to** <value> - set depth of image on screen to value
-* **raise/lower** <s-tag> **by** <value> - change depth of image on screen up or down the set of images
-* set **animation** rate of <s-tag> to <value> - if image is sprite, update the frame every <value> seconds
-* set **fade** of <s-tag> to <value> [in <duration> - set image transparency (0 = solid, 100 = transparent)
-* **start** <scene> - start scene operating
-* **stop** [<scene>] - stop current scene or named scene (removes all images)
-* **show/hide** <s-tag> - reveal or remove images from screens, but still update changes
-* **pause/resume** <s-tag> - pause or resume all current changes to an image (does not change visibility)
-* **let** <var> be (expression) - set the value of a variable
+* **echo** &lt;args...&gt; - echo arguments to the console
+* **from** &lt;folder&gt; - take all resources from the named folder
+* **load** &lt;file&gt; as &lt;r-tag&gt; [split &lt;cols&gt; by &lt;rows&gt;] - load resource of any type
+* **unload** &lt;r-tag...&gt; - remove resources from memory
+* **play** &lt;r-tag&gt; - play a sound resource
+* set **volume** of &lt;r-tag&gt; to &lt;value&gt; - set volume of sound resource (0-100)
+* **place** &lt;r-tag&gt; [as &lt;s-tag&gt;] **at** &lt;x&gt;,&lt;y&gt; depth &lt;z&gt; [size &lt;w&gt;,&lt;h&gt;] - place an image on to the screen
+* **remove** &lt;s-tag...&gt; - remove images from the screen
+* **move** &lt;s-tag&gt; to &lt;x&gt;,&lt;y&gt; [in &lt;duration&gt; - Move image to a new location on screen
+* **resize** &lt;s-tag&gt; **to** &lt;w&gt;,&lt;h&gt; [in &lt;duration&gt;] - change size of image on screen to given dimensions
+* **scale** &lt;s-tag&gt; **by** &lt;x%&gt;,&lt;y%&gt; [in &lt;duration&gt;] - change size of image on screen by given proportions
+* **rotate** &lt;s-tag&gt; **to** &lt;value&gt; - turn image on screen to the given angle (degrees clockwise, 0 at top)
+* **rotate** &lt;s-tag&gt; **by** &lt;value&gt; - turn image on screen by given angle (degrees clockwise)
+* **raise/lower** &lt;s-tag&gt; **to** &lt;value&gt; - set depth of image on screen to value
+* **raise/lower** &lt;s-tag&gt; **by** &lt;value&gt; - change depth of image on screen up or down the set of images
+* set **animation** rate of &lt;s-tag&gt; to &lt;value&gt; - if image is sprite, update the frame every &lt;value&gt; seconds
+* set **fade** of &lt;s-tag&gt; to &lt;value&gt; [in &lt;duration&gt; - set image transparency (0 = solid, 100 = transparent)
+* **start** &lt;scene&gt; - start scene operating
+* **stop** [&lt;scene&gt;] - stop current scene or named scene (removes all images)
+* **show/hide** &lt;s-tag&gt; - reveal or remove images from screens, but still update changes
+* **pause/resume** &lt;s-tag&gt; - pause or resume all current changes to an image (does not change visibility)
+* **let** &lt;var&gt; be (expression) - set the value of a variable
 * **exit** - ends program
 
 # Variables
 
 All variables start with $. Unset variables cause an error. 
 
-Variables are local to scenes, to access variables in other scenes use $<scene-name>:variable.
+Variables are local to scenes, to access variables in other scenes use $&lt;scene-name&gt;:variable.
 
 Create / update variables with the make command, e.g.
 
