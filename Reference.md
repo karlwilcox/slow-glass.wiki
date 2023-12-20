@@ -28,6 +28,32 @@ Comment lines start with hash or are enclosed by /* */.
 
 # Commands
 
+In most cases unnecessary words can be omitted, the minimum phrasing is shown in bold
+
+* **echo** <args...> - echo arguments to the console
+* **from** <folder> - take all resources from the named folder
+* **load** <file> as <r-tag> [split <cols> by <rows>] - load resource of any type
+* **unload** <r-tag...> - remove resources from memory
+* **play** <r-tag> - play a sound resource
+* set **volume** of <r-tag> to <value> - set volume of sound resource (0-100)
+* **place** <r-tag> [as <s-tag>] **at** <x>,<y> depth <z> [size <w>,<h>] - place an image on to the screen
+* **remove** <s-tag...> - remove images from the screen
+* **move** <s-tag> to <x>,<y> [in <duration> - Move image to a new location on screen
+* **resize** <s-tag> **to** <w>,<h> [in <duration>] - change size of image on screen to given dimensions
+* **scale** <s-tag> **by** <x%>,<y%> [in <duration>] - change size of image on screen by given proportions
+* **rotate** <s-tag> **to** <value> - turn image on screen to the given angle (degrees clockwise, 0 at top)
+* **rotate** <s-tag> **by** <value> - turn image on screen by given angle (degrees clockwise)
+* **raise/lower** <s-tag> **to** <value> - set depth of image on screen to value
+* **raise/lower** <s-tag> **by** <value> - change depth of image on screen up or down the set of images
+* set **animation** rate of <s-tag> to <value> - if image is sprite, update the frame every <value> seconds
+* set **fade** of <s-tag> to <value> [in <duration> - set image transparency (0 = solid, 100 = transparent)
+* **start** <scene> - start scene operating
+* **stop** [<scene>] - stop current scene or named scene (removes all images)
+* **show/hide** <s-tag> - reveal or remove images from screens, but still update changes
+* **pause/resume** <s-tag> - pause or resume all current changes to an image (does not change visibility)
+* **let** <var> be (expression) - set the value of a variable
+* **exit** - ends program
+
 # Variables
 
 All variables start with $. Unset variables cause an error. 
