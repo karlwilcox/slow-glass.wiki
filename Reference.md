@@ -54,9 +54,21 @@ In most cases unnecessary words can be omitted, the minimum phrasing is shown in
 * **let** &lt;var&gt; be (expression) - set the value of a variable
 * **exit** - ends program
 
+## Conditionals
+
+Any command may be prefixed with a conditional, of the form:
+
+```
+if (expression) command...
+```
+
+Depending on system configuration, expression can be any valid python code, or a limited arithmetic expression. In 
+either case the command is executed if the expression evaluates to a truthy value. Slow-glass variables are
+expanded each time the expression is evaluated.
+
 # Variables
 
-All variables start with $. Unset variables cause an error. 
+All variables start with $. Unset variables evaluate to "???". 
 
 Variables are local to scenes, to access variables in other scenes use $&lt;scene-name&gt;:variable.
 
@@ -66,6 +78,9 @@ Create / update variables with the make command, e.g.
 make COUNT be 1
 make COUNT be ($COUNT + 1)
 ```
+
+Variables in commands are evaluated every time the command is invoked, variables in triggers are expanded when the
+trigger is created (i.e. when the scene is started).
 
 ## Built-in Variables
 
@@ -83,4 +98,15 @@ make COUNT be ($COUNT + 1)
 * $KEY - key currently being pressed (None if none pressed)
 * $LASTKEY - last key that was pressed
 * $CLICKX, $CLICKY - x & y coordinates of the last time the mouse was clicked
+
+## Sprite properties
+
+Some sprite properties are available as variables, using the sprite tag as the variable name, followed
+by a '.' and one of the following:
+
+* x - current x coordinate
+* y - current y coordinate
+* w - current width
+* h - current height
+
 
