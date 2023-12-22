@@ -38,10 +38,45 @@ end scene
 
 Hopefully the actions in this scene are fairly clear. When the scene is started a plane image appears in the lower left of the screen; after a few seconds it moves upwards and to the right, getting smaller.
 
-[And yes, we could do this better, running along horizontally first, and no, it doesn't accelerate (a future expansion!) but this is intended to be a simple example.]
+[And yes, we could do this better, running along horizontally first, and no, it doesn't accelerate (which is possible) but this is intended to be a simple example.]
 
 # Single Image Frame Animation
 
 So our plane moved across the screen but the plane image itself never changed. What if we wanted the same motion but with a bird, flapping its wings as it moves? For this we can animate several frames all taken from the same image.
 
-For this purpose we need a  
+For this purpose we need a series of related images. Often images of this type are described as "sprites" and a single image contains two or more sprites, each in an equally sized "cell" in the main image.
+
+# Single Image Frame Animation Example
+
+We can load images into Slow-glass using the following command:
+
+```
+load bird-sprite.png as bird size <rows> by <columns>
+```
+Where rows and columns are the number of cells within the image. (At present, all cells in the grid need to be filled)
+
+And we can set the animation rate as follows:
+
+```
+set animation rate of bird to <num>
+```
+
+Where num is the number of seconds between frame changes - this number is a float value so a value of 0.1 means 10 frames per second. (Remember that Slow-glass is not a gaming platform, slow updates are typically perfectly reasonable). The sprite can then be moved using the command sequence shown above.
+
+Note that a multi-frame sprite does not *have* to move, a stationary sprite will still update at the set animation rate (for example, water flowing from a fountain).
+
+[There are advanced techniques to advance frames manually but as before, we wish to keep this example simple.]
+
+# Multi-image Frame Animation
+
+Instead of putting all our sprite frames into a single file as cells, we can just provide each frame as a separate file. To manage these, all the image files are placed into single folder and will be displayed in increasing alpha-numerical order (e.g. use names of the form "sprite.0001.png", "sprite.0002.png" etc, NOT sprite1.png, sprite2.png... as numbers above 10 will not be sorted correctly).
+
+To load a set of images as sprite frames we use the following syntax:
+
+```
+load <sprite-folder> as <sprite-name>
+```
+
+After this, it can be used exactly the same was as the single file frame animation described above.
+
+# Moveable Window Animation
