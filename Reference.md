@@ -37,6 +37,9 @@ In most cases unnecessary words can be omitted, the minimum phrasing is shown in
 * **play** &lt;r-tag&gt; - play a sound resource
 * set **volume** of &lt;r-tag&gt; to &lt;value&gt; - set volume of sound resource (0-100)
 * **place** &lt;r-tag&gt; [as &lt;s-tag&gt;] **at** &lt;x&gt;,&lt;y&gt; depth &lt;z&gt; [size &lt;w&gt;,&lt;h&gt;] - place an image on to the screen
+* **window** &lt;s-tag&gt; at &lt;ix&gt;,&lt;iy&gt;,&lt;iw&gt;,&lt;ih&gt; - define a window on the source image centered at ix,iy of size iw,ih
+* **zoom** &lt;s-tag&gt; to &lt;iw&gt;,&lt;ih&gt; [in &lt;duration&gt;]- set new window size on source image
+* **scroll** &lt;s-tag&gt; to &lt;ix&gt;,&lt;iy&gt; [in &lt;duration&gt;]- set new window centre on source image
 * **remove** &lt;s-tag...&gt; - remove images from the screen
 * **move** &lt;s-tag&gt; to &lt;x&gt;,&lt;y&gt; [in &lt;duration&gt; - Move image to a new location on screen
 * **resize** &lt;s-tag&gt; **to** &lt;w&gt;,&lt;h&gt; [in &lt;duration&gt;] - change size of image on screen to given dimensions
@@ -87,6 +90,12 @@ trigger is created (i.e. when the scene is started).
 * $SECOND - current second (0 - 59)
 * $MINUTE - current minute (0 - 59)
 * $HOUR - current hour (0 - 23)
+* $DAY - day of month (1-31)
+* $DAYNAME - name of day as a string
+* $MONTH - month of year (1-12)
+* $MONTHNAME - name of the month as a string
+* $YEAR - year as a 4 digit number
+* $SEASON - season as lower case string (needs $HEMISPHERE set correctly)
 * $WIDTH - width of the display in pixels
 * $HEIGHT - height of the display in pixels
 * $FRAMERATE - update rate of display (for Pygame, not the physical device)
