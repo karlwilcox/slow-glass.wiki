@@ -41,7 +41,9 @@ In most cases unnecessary words can be omitted, the minimum phrasing is shown in
 * **zoom** &lt;s-tag&gt; to &lt;iw&gt;,&lt;ih&gt; [in &lt;duration&gt;]- set new window size on source image
 * **scroll** &lt;s-tag&gt; to &lt;ix&gt;,&lt;iy&gt; [in &lt;duration&gt;]- set new window centre on source image
 * **remove** &lt;s-tag...&gt; - remove images from the screen
-* **move** &lt;s-tag&gt; to &lt;x&gt;,&lt;y&gt; [in &lt;duration&gt; - Move image to a new location on screen
+* **move** &lt;s-tag&gt; to &lt;x&gt;,&lt;y&gt; [in &lt;duration&gt;] - Move image to a new location on screen in a given time
+* **move** &lt;s-tag&gt; to &lt;x&gt;,&lt;y&gt; [at &lt;speed&gt;] - Move image to a new location on screen at a given speed
+* set **speed** of &lt;s-tag&gt; to &lt;speed&gt; [in &lt;duration&gt;] - set the speed of image (acclerate/slow if duration given)
 * **resize** &lt;s-tag&gt; **to** &lt;w&gt;,&lt;h&gt; [in &lt;duration&gt;] - change size of image on screen to given dimensions
 * **scale** &lt;s-tag&gt; **by** &lt;x%&gt;,&lt;y%&gt; [in &lt;duration&gt;] - change size of image on screen by given proportions
 * **rotate** &lt;s-tag&gt; **to** &lt;value&gt; - turn image on screen to the given angle (degrees clockwise, 0 at top)
@@ -49,6 +51,8 @@ In most cases unnecessary words can be omitted, the minimum phrasing is shown in
 * **raise/lower** &lt;s-tag&gt; **to** &lt;value&gt; - set depth of image on screen to value
 * **raise/lower** &lt;s-tag&gt; **by** &lt;value&gt; - change depth of image on screen up or down the set of images
 * set **animation** rate of &lt;s-tag&gt; to &lt;value&gt; - if image is sprite, update the frame every &lt;value&gt; seconds
+* **advance** $lt;s-tag&gt; **to** &lt;number&gt; - switch sprite to the given frame (set rate to zero to use)
+* **advance/reverse** $lt;s-tag&gt; **by** &lt;number&gt; - advance or reverse sprite by the given number of frames
 * set **fade** of &lt;s-tag&gt; to &lt;value&gt; [in &lt;duration&gt; - set image transparency (0 = solid, 100 = transparent)
 * **start** &lt;scene&gt; - start scene operating
 * **stop** [&lt;scene&gt;] - stop current scene or named scene (removes all images)
@@ -117,5 +121,6 @@ by a '.' and one of the following:
 * y - current y coordinate
 * w - current width
 * h - current height
+* s - current speed (pixels per second)
 
 
