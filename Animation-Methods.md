@@ -52,6 +52,7 @@ We can load images into Slow-glass using the following command:
 
 ```
 load bird-sprite.png as bird size <rows> by <columns>
+place bird at <wherever...>
 ```
 Where rows and columns are the number of cells within the image. (At present, all cells in the grid need to be filled)
 
@@ -74,9 +75,18 @@ Instead of putting all our sprite frames into a single file as cells, we can jus
 To load a set of images as sprite frames we use the following syntax:
 
 ```
-load <sprite-folder> as <sprite-name>
+load <sprite-folder> as <image-name>
 ```
 
 After this, it can be used exactly the same was as the single file frame animation described above.
+
+# Movie Frame Animation
+
+In a similar fashion to the collection of image files method described above, we can load
+a movie file and display that frame by frame. The command is very similar to the above:
+
+```
+load sky-movie.mp4 as sky
+p
 
 # Moveable Window Animation
