@@ -52,6 +52,7 @@ We can load images into Slow-glass using the following command:
 
 ```
 load bird-sprite.png as bird size <rows> by <columns>
+place bird at <wherever...>
 ```
 Where rows and columns are the number of cells within the image. (At present, all cells in the grid need to be filled)
 
@@ -74,9 +75,42 @@ Instead of putting all our sprite frames into a single file as cells, we can jus
 To load a set of images as sprite frames we use the following syntax:
 
 ```
-load <sprite-folder> as <sprite-name>
+load <sprite-folder> as <image-name>
 ```
 
 After this, it can be used exactly the same was as the single file frame animation described above.
 
+# Movie Frame Animation
+
+In a similar fashion to the collection of image files method described above, we can load
+a movie file and display that frame by frame. The command is very similar to the above:
+
+```
+load sky-movie.mp4 as sky
+place sky at <wherever...>
+set animation rate of sky to 1
+```
+
+Note that we do NOT show the movie at its "native" frame rate, that is set independently using the animation command, usually to a *much* lower rate than the native movie. We are not showing a movie, just using it as a convenient container for a number of closely related images.
+
 # Moveable Window Animation
+
+Instead of moving an image across the screen we can alternatively define an area of the screen which represents a "window" on to another image. We can then move or zoom that window as desired. Note that this is a generalisation of the cell based animation described above, instead of showing a single cell of a larger image we can choose any arbitrary area of the image to show. We define the sprite as usual way but then define the window area on to the underlying image.
+
+Say we have a long image of a train that is 2000 pixels long and 300 pixels high that we want to appear moving in a 400 pixel gap between buildings centered at 900,500:
+
+```
+load long-train.png as train
+place train at 900,500,0 size 400,300
+window train at 2200,150 400,300
+scroll train to -200,150 in 20 seconds
+```
+
+Initially, nothing is visible in the display area but gradually the whole length of the train will pass through the display area, appearing to move from the left to the right. We can also change the size of the window onto the source image using the zoom command - this can be used to make this appear to advance or recede.
+
+## Advanced Use
+
+At the same time as scrolling and zooming the display area of the source image, we can actually move our sprite on the display at the same time. This probably needs judicious use but can provide some powerful animation effects.
+
+And, the source image itself can be a multi-frame animation, advanced either automatically or manually. So, with just a few lines of script we can define a moving, resizing sprite that shows a moveable, zoomable window on to a source image that is itself animated! Do not try this without the aid of a safety net...
+
