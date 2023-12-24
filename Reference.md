@@ -32,11 +32,12 @@ In most cases unnecessary words can be omitted, the minimum phrasing is shown in
 
 * **echo** &lt;args...&gt; - echo arguments to the console
 * **from** &lt;folder&gt; - take all resources from the named folder
-* **load** &lt;file&gt; as &lt;r-tag&gt; [split &lt;cols&gt; by &lt;rows&gt;] - load resource of any type
+* **load** &lt;file&gt; named &lt;r-tag&gt; [split &lt;cols&gt; by &lt;rows&gt;] - load resource of any type
 * **unload** &lt;r-tag...&gt; - remove resources from memory
 * **play** &lt;r-tag&gt; - play a sound resource
 * set **volume** of &lt;r-tag&gt; to &lt;value&gt; - set volume of sound resource (0-100)
-* **place** &lt;r-tag&gt; [as &lt;s-tag&gt;] **at** &lt;x&gt;,&lt;y&gt; depth &lt;z&gt; [size &lt;w&gt;,&lt;h&gt;] - place an image on to the screen
+* **place** &lt;r-tag&gt; [named &lt;s-tag&gt;] **at** &lt;x&gt;,&lt;y&gt; depth &lt;z&gt; [size &lt;w&gt;,&lt;h&gt;] - place an image on to the screen
+* **place** &lt;r-tag&gt; [named &lt;s-tag&gt;] **as** background|top|bottom|left|right|ground|sky - place an image on to the screen in a fixed location
 * **window** &lt;s-tag&gt; at &lt;ix&gt;,&lt;iy&gt;,&lt;iw&gt;,&lt;ih&gt; - define a window on the source image centered at ix,iy of size iw,ih
 * **zoom** &lt;s-tag&gt; to &lt;iw&gt;,&lt;ih&gt; [in &lt;duration&gt;]- set new window size on source image
 * **scroll** &lt;s-tag&gt; to &lt;ix&gt;,&lt;iy&gt; [in &lt;duration&gt;]- set new window centre on source image
