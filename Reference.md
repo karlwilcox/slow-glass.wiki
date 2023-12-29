@@ -93,6 +93,10 @@ In most cases unnecessary words can be omitted, the minimum phrasing is shown in
 ## Group Management
 
 * **create group** &lt;name&gt; - create a named group of sprites.
+* **add to group** &lt;name&gt; &lt;s-tags...&gt; - add named sprites to the group (removes them from scene)
+
+The named group can now be used as an image source for sprites, e.g. "place named-group at x,y,z" and all sprite commands 
+operate on the whole image, however individual sprites within the group can still be operated on by name.
 
 ## System Commands
 
