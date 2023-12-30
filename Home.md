@@ -16,10 +16,9 @@ The Slow Glass project aims to provide a similar experience but without the long
   1. In response to user actions ("onclick...", "on key...")
   1. Randomly
   1. In response to external events (GPIO inputs, network activity...)
-  1. Arbitrarily: "when <whatever>"
+  1. Arbitrarily: "when &lt;expression&gt;"
 * Media rich: In addition to the animations scripts can set GPIO outputs, send network messages or start other programs
 
 ## Requirements
 
-Slow glass is written in Python 3 and uses the Pygame library. If you want to use time-of-day events your device needs a real-time clock. GPIO and network events obviously need the relevant hardware connections and libraries
-i
+Slow glass is written in Python 3 and uses the Pygame library. If you want to use time-of-day events your device needs a real-time clock. GPIO and network events obviously need the relevant hardware connections and libraries.
