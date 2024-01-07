@@ -5,7 +5,7 @@ Groups can be used to carry out actions on a set of images at the same time. Gro
 Groups are named and share the same namespace as image resources, so make sure that they are different. To create a group use the command:
 
 ```
-Create group named &lt;group-name&gt;
+Create group named <group-name>
 ```
 
 You can then add any number of sprites to the group with the command:
