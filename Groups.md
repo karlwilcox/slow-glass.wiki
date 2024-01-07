@@ -11,6 +11,11 @@ Create group named <group-name>
 You can then add any number of sprites to the group with the command:
 
 ```
-Add to group &lt;group-name&gt; &lt;sprite-name-1&gt; &lt;sprite-name-2&gt; …
+Add to group <group-name> <sprite-name-1> <sprite-name-2> …
 ```
 
+Note that adding a sprite to a group means that it will not appear until the group is placed somewhere using the **place** command. Hence it is usually a good idea to put group creation, sprite creation and the adding of those sprites to the group, and its placement all under the same trigger.
+
+## Using Groups
+
+The group can now be used exactly the same as any other image. It can be placed in scene using the **place** command, it can be re-sized, moved, have its transparency changed etc. and the commands will apply to every sprite within the scene.
