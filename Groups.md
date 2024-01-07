@@ -19,3 +19,9 @@ Note that adding a sprite to a group means that it will not appear until the gro
 ## Using Groups
 
 The group can now be used exactly the same as any other image. It can be placed in scene using the **place** command, it can be re-sized, moved, have its transparency changed etc. and the commands will apply to every sprite within the scene.
+
+It is still possible to control individual sprites within a group, just use the sprite name as normal (so do not give your group the same name as a sprite, I suggest using -group as a suffix on group names).
+
+## The Size of the Group “Image”
+
+
