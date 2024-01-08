@@ -13,7 +13,6 @@ Comment lines start with hash or are enclosed by /* */.
 * include &lt;file&gt; - read file as if inserted at this point
 * display height/width &lt;value&gt; - sets window dimensions
 * display fullscreen - full screen window
-* display rotate left/right - for displays placed on end
 
 # Triggers
 
@@ -49,6 +48,7 @@ In most cases unnecessary words can be omitted, the minimum phrasing is shown in
 * **raise/lower** &lt;s-tag&gt; **to** &lt;value&gt; - set depth of image on screen to value
 * **raise/lower** &lt;s-tag&gt; **by** &lt;value&gt; - change depth of image on screen up or down the set of images
 * **show/hide** &lt;s-tag&gt; - reveal or remove images from screens, but still update changes
+* **show/hide** &lt;s-tag&gt; for &lt;duration&gt;- reveal or remove images from screens just for a set length of time
 * **remove** &lt;s-tag...&gt; - remove images from the screen
 
 ## Animated Sprite Management
@@ -58,8 +58,10 @@ In most cases unnecessary words can be omitted, the minimum phrasing is shown in
 * **move window** of &lt;s-tag&gt; to &lt;ix&gt;,&lt;iy&gt; [in &lt;duration&gt;]- set new window centre on source image
 * **scroll window** of &lt;s-tag&gt; up|down|left|right [at &lt;speed&gt;] - move window centre continuously at speed pixels per minute
 * set **animation** rate of &lt;s-tag&gt; to &lt;value&gt; - if image is sprite, update the frame every &lt;value&gt; seconds
-* **advance** $lt;s-tag&gt; **to** &lt;number&gt; - switch sprite to the given frame (set rate to zero to use)
-* **advance/reverse** $lt;s-tag&gt; **by** &lt;number&gt; - advance or reverse sprite by the given number of frames
+* **advance** &lt;s-tag&gt; **to** &lt;number&gt; - switch sprite to the given frame (set rate to zero to use)
+* **advance/reverse** &lt;s-tag&gt; **by** &lt;number&gt; - advance or reverse sprite by the given number of frames
+
+(Movie image sources can only advance)
 
 ## Sprite Movement
 
@@ -85,6 +87,17 @@ In most cases unnecessary words can be omitted, the minimum phrasing is shown in
 * **lighten** &lt;s-tag&gt; to &lt;value&gt; [in &lt;duration&gt;] - make image lighter (0 = no change, 100 = solid white)
 * **blur** &lt;s-tag&gt; to &lt;value&gt; [in &lt;duration&gt;] - make blurry (0 = unchanged, 100 = very blurry)
 
+## Text Commands
+
+* **create text** &lt;t-name:&gt; - create a named text item
+* **set content** of &lt;t-name&gt; to text.... - sets the text to display
+* **set style** of &lt;t-name&gt; to bold | italic | underline - sets text style
+* **set color** of &lt;t-name&gt; to [named web color] - sets text foreground color
+* **set background** of &lt;t-name&gt; to [named web color] - sets text background color
+* **set size** of &lt;t-name&gt; to number - sets the point size of the text
+
+Once created a text item be used as a source image for a sprite to which all the comands above can be applied.
+
 ## Sounds
 
 * **play** &lt;r-tag&gt; - play a sound resource
@@ -94,6 +107,7 @@ In most cases unnecessary words can be omitted, the minimum phrasing is shown in
 
 * **create group** &lt;name&gt; - create a named group of sprites.
 * **add to group** &lt;name&gt; &lt;s-tags...&gt; - add named sprites to the group (removes them from scene)
+
 
 The named group can now be used as an image source for sprites, e.g. "place named-group at x,y,z" and all sprite commands 
 operate on the whole image, however individual sprites within the group can still be operated on by name.
