@@ -24,12 +24,6 @@ These set the window size for the display
 
 These cause the window size options (if any) to be ignored and the full area screen is used
 
-```
--r left|right
---rotate left|right
-```
-
-This causes the output visuals to be switched in orientation 90 degrees left (anti-clockwise) or right (clockwise). This is useful if your display fits better in to its environment in portrait mode and saves you having to modify your OS to rotate the display.
 
 ```
 -d <dir>
